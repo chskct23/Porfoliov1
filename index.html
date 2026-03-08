@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cate Portforlio</title>
+	<style>
+	@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+    h1 {
+            color :black; 
+        }
+:root {
+    --color-white: white;
+    --color-black: black;
+    --color-main: yellow;
+    --color-main2: #df8b98;
+    --color-main4: #0ac5f4;
+    --color-main3: #050101;
+    --color-main5: #f64646;
+    --color-main6: #ec368ec0;
+    --color-main7: #093ff1;
+    --border: 2px solid black;
+    --font-size-main: 18px;
+    --content-font: 14px;
+    --padding: 1.8em;
+}
+body {
+    margin: 0;
+    font-family: 'Poppins';
+    font-size: var(--font-size-main);
+    background-color: var(--color-main6);
+}
+header {
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    background-color: var(--color-white);
+    margin: 0;
+    height: 3em;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--border);
+    z-index: 1000;
+}
+.logo {
+    font-size: 27px;
+    color: var(--color-black);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 2em;
+}
+.logo span {
+    font-size: medium;
+}
+.logo span span {
+    color: var(--color-black);
+}
+nav {
+    margin-right: 2em;
+}
+nav a {
+    font-size: var(--font-size-main);
+    color: var(--color-black);
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 2em;
+    position: relative;
+    transition: 0.3s;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1.5px;
+    background: var(--color-black);
+    left: 0;
+    bottom: 0;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+nav a:hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+nav a.active::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1.5px;
+    background: var(--color-black);
+    left: 0;
+    bottom: 0;
+    transform-origin: right;
+    transform: scaleX(1);
+}
+nav a.active::after {
+    transform-origin: left;
+}
+#home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    scroll-margin-top: 4.5em;
+    margin: 4.5em 3em 2em;
+    height: 85.5vh;
+    background-image: linear-gradient(to right, #cf455e, rgba(255, 255, 255, 0));
+    border: var(--border);
+}
+#home .branding {
+    position: absolute;
+    padding: 6em;
+    color: var(--color-white);
+    z-index: 2;
+}
+.branding div {
+    font-size: 20px;
+    font-weight: 600;
+}
+.branding p {
+    font-size: var(--content-font);
+}
+.branding span {
+    font-size: 20px;
+}
+.branding span span {
+    background-color: white;
+    color: #cf455e;
+    font-weight: 600;
+    padding: 0 7px;
+}
+.branding h1 {
+    font-size: 40px;
+    margin: 0;
+}
+#home button {
+    border: 1px solid black;
+    background-color: var(--color-white);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-black);
+    padding: 0.4em 0.9em;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+#home button:hover {
+    border: 1px solid rgb(255, 255, 255);
+    background-color: transparent;
+    color: var(--color-white);
+}
+#home img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: blur(2px);
+}
+.sectiontitle1 {
+    color: var(--color-black);
+    text-align: center;
+    font-size: 20px;
+    font-weight: 500;
+}
+.sectiontitle1 span{
+    color: var(--color-white);
+}
+.sectiontitle2 {
+    color: var(--color-black);
+    text-align: center;
+    font-size: medium;
+    font-weight: 500;
+}
+.sectiontitle2 span{
+    color: var(--color-main);
+}
+#skills {
+    scroll-margin-top: 7.5em;
+    margin: 2em 2em;
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows:  32vh;
+    grid-template-areas:
+    "html css javascript figma";
+    grid-gap: 0.8rem;
+}
+#skills h3 {
+    font-size: var(--font-size-main);
+    font-weight: 600;
+    margin: 0;
+}
+#skills p {
+    font-size: var(--content-font);
+    margin: 0.5em 0 0 0;
+}
+#skills .html {
+    background-color: var(--color-main);
+    border: var(--border);
+    grid-area: html;
+    padding: var(--padding);
+    color: var(--color-black);
+}
+#skills .css {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: css;
+    padding: var(--padding);
+}
+#skills .javascript {
+    background-color: var(--color-main);
+    border: var(--border);
+    grid-area: javascript;
+    padding: var(--padding);
+    color: var(--color-black);
+}
+#skills .figma {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: figma;
+    padding: var(--padding);
+}
+.sectiontitle3 {
+    color: var(--color-black);
+    text-align: center;
+    font-size: medium;
+    font-weight: 500;
+}
+.sectiontitle3 span{
+    color: var(--color-main);
+}
+#projects {
+    scroll-margin-top: 7.5em;
+    margin: 2em 3em;
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 21.9vh 21.9vh 21.9vh 21.9vh 21.9vh 21.9vh;
+    grid-template-areas:
+    "learn description image image"
+    "learn description image image"
+    "image2 image2 description2 learn2"
+    "image2 image2 description2 learn2 "
+    "learn3 description3 image3 image3"
+    "learn3 description3 image3 image3";
+    grid-gap: 0.8rem;
+}
+#projects h3 {
+    font-size: var(--font-size-main);
+    font-weight: 600;
+    margin: 0;
+}
+#projects p {
+    font-size: var(--content-font);
+    margin: 0.5em 0 0 0;
+}
+#projects img {
+    width: 100%;
+    height: max-content;
+}
+#projects .image, .image2, .image3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.slides, .slides2, .slides3 {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.dots, .dots2, .dots3 {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+}
+.dot, .dot2, .dot3 {
+    width: 10px;
+    height: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.dot.active, .dot2.active, .dot3.active {
+    background-color: #717171;
+}
+#projects .description {
+    background-color: var(--color-main4);
+    color: var(--color-black);
+    border: var(--border);
+    grid-area: description;
+    padding: var(--padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.description a, .description3 a {
+    text-decoration: none;
+    width: fit-content;
+    border: 1px solid white;
+    background-color: var(--color-main5);
+    color: var(--color-white);
+    padding: 0.3em 0.7em;
+    border-radius: 25px;
+    font-size: 0.7rem;
+    transition: 0.3s;
+}
+.description a:hover, .description3 a:hover {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+#projects .image {
+    border: var(--border);
+    grid-area: image;
+}
+#projects .learn {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: learn;
+    padding: var(--padding);
+}
+#projects .description2 {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: description2;
+    padding: var(--padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.description2 a {
+    text-decoration: none;
+    width: fit-content;
+    border: 1px solid black;
+    background-color: var(--color-main5);
+    color: var(--color-white);
+    padding: 0.3em 0.7em;
+    border-radius: 25px;
+    font-size: 0.7rem;
+    transition: 0.3s;
+}
+.description2 a:hover {
+    border: 1px solid black;
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+#projects .image2 {
+    border: var(--border);
+    grid-area: image2;
+}
+#projects .learn2 {
+    background-color: var(--color-main4);
+    color: var(--color-black);
+    border: var(--border);
+    grid-area: learn2;
+    padding: var(--padding);
+}
+#projects .description3 {
+    background-color: var(--color-main4);
+    color: var(--color-black);
+    border: var(--border);
+    grid-area: description3;
+    padding: var(--padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+#projects .image3 {
+    border: var(--border);
+    grid-area: image3;
+}
+#projects .learn3 {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: learn3;
+    padding: var(--padding);
+}
+.sectiontitle4 {
+    color: var(--color-black);
+    text-align: center;
+    font-size: medium;
+    font-weight: 500;
+}
+.sectiontitle4 span{
+    color: var(--color-main);
+}
+#services {
+    scroll-margin-top: 4.5em;
+    margin: 2em 3em;
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 32vh;
+    grid-template-areas:
+    "ui interactive animations site";
+    grid-gap: 0.8rem;
+}
+#services h3 {
+    font-size: var(--font-size-main);
+    font-weight: 600;
+    margin: 0;
+}
+#services p {
+    font-size: var(--content-font);
+    margin: 0.5em 0 0 0;
+}
+#services .ui {
+    background-color: var(--color-main);
+    border: var(--border);
+    grid-area: ui;
+    padding: var(--padding);
+    color: var(--color-black);
+}
+#services .interactive {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: interactive;
+    padding: var(--padding);
+}
+#services .animations {
+    background-color: var(--color-main);
+    border: var(--border);
+    grid-area: animations;
+    padding: var(--padding);
+    color: var(--color-black);
+}
+#services .site {
+    background-color: var(--color-white);
+    border: var(--border);
+    grid-area: site;
+    padding: var(--padding);
+}
+.sectiontitle5 {
+    color: var(--color-black);
+    text-align: center;
+    font-size: medium;
+    font-weight: 500;
+}
+.sectiontitle5 span{
+    color: var(--color-main);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-black);
+    font-size: var(--font-size-main);
+    font-weight: 600;
+    text-align: center;
+}
+.overlay span {
+    font-weight: 600;
+    font-size: var(--font-size-main);
+    margin-bottom: 0.5em;
+}
+#clearConfirm {
+    flex-direction: column;
+}
+.margin button {
+    border: 1px solid black;
+    background-color: var(--color-main);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-white);
+    padding: 0.4em 0.9em;
+    border-radius: 25px;
+    transition: 0.3s;
+    margin-left: 0.1em;
+}
+#confirmClear {
+    margin-left: 0.7em;
+}
+  
+.margin button:hover {
+    order: 1px solid black;
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+.footer {
+    color: var(--color-black);
+    text-align: center;
+    font-size: small;
+    font-weight: 500;
+    margin-bottom: 2em;
+}
+body {
+
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.line {
+    width: 50px;
+    margin: 5px auto;
+    border: 1px solid #333;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.icon img {
+    width: 60px;
+    height: 60px;
+    padding: 10px;
+    transition: 0.3s;
+}
+.video-container {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+			justify-content: center;
+			gap: 20px;
+}
+
+</style>
+
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Cate<span> 's <span>Portfolio</span></span></a>
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section id="home">
+        <div class="branding">
+            <h1>Hello! I'm Cate Victorio</h1>
+            <span><span>Bringing Ideas to Life—One Design, One Frame, One Code at a Time.</span>
+            <p style="font-size: medium; color: #050101;"><b>"Passionate Application Developer & Programmer <br> Skilled in crafting seamless digital experiences 💻✨<br>Side hustles: Layout and Graphic Artist, Video Editor, Athlete, Emcee, & Instructor.</b></p>
+        </div>
+        <img src="a.jpg" alt="">
+    </section>
+    <section>
+    <div class="sectiontitle1">My <span>Skills</span></div>
+    <section id="skills">
+        <div class="html">
+            <h3>Web Development & Programming</h3>
+            <p>I have experience in HTML, CSS, and basic C++ for web development, along with SQL, COBOL, and PL/SQL for efficient database management. Skilled in UNIX environments, I automate tasks using Autosys Workload and enhance workflow efficiency with ServiceNow and Confluence.</p>
+        </div>
+        <div class="css">
+            <h3>Technical Support & IT Troubleshooting</h3>
+            <p>With hands-on expertise in printer installation, ink replacement, and troubleshooting, I ensure smooth operations of office devices. My experience in network cabling installation guarantees stable connectivity, while my skills in computer hardware diagnosis and software troubleshooting help resolve system issues efficiently.</p>
+        </div>
+        <div class="javascript">
+            <h3>Graphic Design & UI/UX</h3>
+            <p>I excel in Adobe Photoshop, InDesign, Canva, Figma, and Framer, creating impactful graphics, UI designs, and branding materials. With a blend of technical and creative expertise, I deliver well-rounded IT and design solutions while continuously learning and evolving.</p>
+        </div>
+        <div class="figma">
+            <h3>Other Skills</h3>
+            <p>I specialize in Microsoft Office 365, MS Teams, QA, Release Management, and System Defect Management, ensuring smooth software performance. With expertise in Application Design, Lifecycle Management, and Technical Documentation, I support efficient development and deployment.</p>
+        </div>
+    </section>
+    <div class="sectiontitle1">Project <span>Showcase</span></div>
+    <section id="projects">
+        <div class="description">
+            <div>
+                <h3>Portfolio Website</h3>
+                <p>A minimalistic portfolio website showcasing my projects, skills, background, and contact information in a visually appealing layout.</p>
+            </div>
+            <a href="https://catevictorio.mystrikingly.com/" target="_blank">Website2</a>
+        </div>
+        <div class="image">
+            <div class="slides">
+                <img src="website.jpg" alt="Image 1">
+                <img src="website3.jpg" alt="Image 2">
+                <img src="website2.jpg" alt="Image 3">
+            </div>
+            <div class="dots">
+                <span class="dot" onclick="showSlide(0)"></span>
+                <span class="dot" onclick="showSlide(1)"></span>
+                <span class="dot" onclick="showSlide(2)"></span>
+            </div>
+        </div>
+        <div class="learn">
+            <h3>Insights</h3>
+            <p>My portfolio features a clean and minimalistic design, ensuring a smooth and distraction-free user experience. I’ve structured it for easy navigation, with bold typography and a highlighted tagline that emphasize my skills and creativity. While I love the simplicity, I see room for improvement—refining font hierarchy, enhancing spacing and alignment, and adding interactive elements like hover effects for engagement. My goal is to keep it sleek, functional, and continuously evolving for a better user experience.</p>
+        </div>
+
+        <div class="description2">
+            <div>
+                <h3>Mobile Applications Prototype</h3>
+                <p>The Coffee Tracker, AscBot, and ASCOT Onboarding Platform enhance efficiency through automation and intuitive design. Coffee Tracker helps users monitor caffeine intake and build healthier habits. AscBot, an AI-powered chatbot, streamlines academic support with instant answers and automated inquiries. ASCOT Onboarding Platform simplifies transitions by centralizing resources and guiding users. These solutions boost productivity, engagement, and accessibility, seamlessly integrating technology into daily routines and institutional processes.</p>
+            </div>
+        </div>
+        <div class="image2">
+            <div class="slides2">
+              <img src="prototype.jpg" alt="Coffee Tracker">
+              <img src="prototype2.jpg" alt="AscBot">
+              <img src="prototype3.jpg" alt="ASCOT Onboarding Platform">
+            </div>
+            <div class="dots2">
+              <span class="dot2" onclick="showSlide2(0)"></span>
+              <span class="dot2" onclick="showSlide2(1)"></span>
+              <span class="dot2" onclick="showSlide2(2)"></span>
+            </div>
+        </div>
+        <div class="learn2">
+            <h3>Insights</h3>
+            <p>The Coffee Tracker, AscBot, and ASCOT Onboarding Platform focus on usability and efficiency. Coffee Tracker promotes mindful caffeine consumption with tracking, reminders, and health insights. AscBot improves academic support through AI-driven automation, reducing administrative workload. ASCOT Onboarding Platform simplifies transitions by centralizing resources and streamlining onboarding. These solutions leverage technology to enhance productivity, engagement, and accessibility in personal habits, education, and institutional processes.</p>
+        </div>
+
+        <div class="description3">
+            <div>
+                <h3>Layout and Graphic Artist</h3>
+                <p>I specialize in creating visually compelling designs using industry-standard tools like Framer, Illustrator, Photoshop, and Figma. I craft responsive layouts, vector illustrations, and high-fidelity prototypes while ensuring consistency in typography, color schemes, and branding..</p>
+            </div>
+            <a href="https://catevictorio.mystrikingly.com/" target="_blank">Repository</a>
+        </div>
+        <div class="image3">
+                <div class="slides3">
+                    <img src="lay.jpg" alt="Lay1">
+                    <img src="lay1.png" alt="Lay2">
+                    <img src="lay2.jpg" alt="Lay3">
+                    <img src="lay3.jpg" alt="Lay4">
+                    <img src="lay4.png" alt="Lay5">
+                    <img src="lay5.png" alt="Lay6">
+                </div>
+                <div class="dots3">
+                  <span class="dot3" onclick="showSlide3(0)"></span>
+                  <span class="dot3" onclick="showSlide3(1)"></span>
+                  <span class="dot3" onclick="showSlide3(2)"></span>
+                  <span class="dot3" onclick="showSlide3(3)"></span>
+                  <span class="dot3" onclick="showSlide3(4)"></span>
+                  <span class="dot3" onclick="showSlide3(5)"></span>
+                </div>
+        </div>
+        <div class="learn3">
+            <h3>Insights</h3>
+            <p>As a Layout and Graphic Artist, I bring ideas to life through visual storytelling. Every project challenges my creativity, from designing eye-catching layouts to refining intricate details. Balancing aesthetics with functionality, I ensure that every piece communicates effectively. Passion fuels my work, pushing me to explore colors, typography, and composition to create compelling and impactful designs.</p>
+        </div>
+    </section>
+    <div class="sectiontitle1">My <span>Services</span></div>
+    <section id="services">
+        <div class="ui">
+            <h3>Layout and Graphic Artist</h3>
+            <p>I create visually captivating designs, transforming ideas into reality through striking marketing materials, eye-catching posters, and engaging social media content. With a keen eye for detail and a strong grasp of visual aesthetics, I ensure every project leaves a lasting impression.</p>
+        </div>
+        <div class="interactive">
+            <h3>Application Developer</h3>
+            <p>As an application developer, I design, build, and maintain software applications for mobile, web, or desktop platforms. I analyze user needs, write code, and test for bugs to ensure smooth performance. Collaborating with teams, I update apps, add new features, and prioritize security to deliver efficient, user-friendly, and scalable solutions.</p>
+        </div>
+        <div class="animations">
+            <h3>Data Analyst</h3>
+            <p>I collect, process, and analyze data to uncover insights and support decision-making. I clean and organize datasets, use statistical tools, and create visualizations like charts and dashboards to present findings. My work helps businesses identify trends, solve problems, and make data-driven decisions for better outcomes.</p>
+        </div>
+        <div class="site">
+            <h3>UI and UX Designer</h3>
+            <p>As a UI/UX designer, I focus on creating intuitive and visually appealing digital experiences. I design user interfaces (UI) that are aesthetically pleasing and functional, while ensuring a seamless user experience (UX) by prioritizing usability, accessibility, and user satisfaction. Through research, prototyping, and testing, I craft designs that solve problems and enhance user engagement.</p>
+        </div>
+    </section>
+<div class="container">
+        <h2>Contact</h2>
+        <hr class="line">
+        <div class="social-icons">
+            <a href="https://www.facebook.com/cheskacateme/" target="_blank" class="icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/chskct23/" target="_blank" class="icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+            </a>
+            <a href="https://www.linkedin.com/in/cheska-cate-victorio-66309114b/" target="_blank" class="icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
+            </a>
+            <a href="mailto:cheskacate18@gmail.com" class="icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+            </a>
+        </div>
+    </div>
+    <div class="footer">© Cheska Cate Victorio 2024. All rights reserved.</div>
+    
+    <script>
+        const slides = document.querySelector('.slides');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            const slideWidth = slides.clientWidth;
+            slides.style.transform = `translateX(-${index * slideWidth}px)`;
+            updateDots(index);
+            currentSlide = index;
+        }
+
+        function updateDots(index) {
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        showSlide(0);
+
+        const slides2 = document.querySelector('.slides2');
+        const dots2 = document.querySelectorAll('.dot2');
+        let currentSlide2 = 0;
+
+        function showSlide2(index) {
+            const slideWidth = slides2.clientWidth;
+            slides2.style.transform = `translateX(-${index * slideWidth}px)`;
+            updateDots2(index);
+            currentSlide2 = index;
+        }
+
+        function updateDots2(index) {
+            dots2.forEach(dot2 => dot2.classList.remove('active'));
+            dots2[index].classList.add('active');
+        }
+
+        showSlide2(0);
+
+        const slides3 = document.querySelector('.slides3');
+        const dots3 = document.querySelectorAll('.dot3');
+        let currentSlide3 = 0;
+
+        function showSlide3(index) {
+            const slideWidth = slides3.clientWidth;
+            slides3.style.transform = `translateX(-${index * slideWidth}px)`;
+            updateDots3(index);
+            currentSlide3 = index;
+        }
+
+        function updateDots3(index) {
+            dots3.forEach(dot3 => dot3.classList.remove('active'));
+            dots3[index].classList.add('active');
+        }
+
+        showSlide3(0);
+    </script>
+    
+</body>
+</html>
